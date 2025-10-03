@@ -24,27 +24,52 @@ sales_data = [
 
 def total_sales_by_product(data, product_key):
     """Calculates the total sales of a specific product in 30 days."""
-    pass
-
+    total = 0
+    for i in data:
+        total += i[product_key]
+        return total
 
 def average_daily_sales(data, product_key):
     """Calculates the average daily sales of a specific product."""
-    pass
-
+    total = total_sales_by_product(data, product_key)
+    average = total/len(data)
+    return average
 
 def best_selling_day(data):
     """Finds the day with the highest total sales."""
-    pass
+    best_day = None
+    sales_max = 0
+    for i in data:
+        total = i["product_a"] + i["product_b"] + i["product_c"]
+        if total > sales_max:
+            sales_max = total 
+            best_day = i["day"]
+        return best_day
 
 
 def days_above_threshold(data, product_key, threshold):
     """Counts how many days the sales of a product exceeded a given threshold."""
-    pass
-
+    count = 0
+    if i in data:
+        if i["product_key"] > threshold
+        count += 1
+        return count
 
 def top_product(data):
     """Determines which product had the highest total sales in 30 days."""
-    pass
+    total_a = 0
+    total_b = 0
+    total_c = 0
+    for i in data:
+        total_a += i["product_a"]
+        total_b += i["product_b"]
+        total_c += i["product_c"]
+    if total_a > total_b and total_a > total_c:
+        return total_a
+    elif total_b > total_a and total_b > total_c:
+        return total_b
+    elif total_c > total_b and total_c > total_a:
+        return total_c
 
 
 
